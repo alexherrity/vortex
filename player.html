@@ -137,7 +137,7 @@ aside summary{font-weight:bold}aside :focus-visible{outline-color:#9b1224}
 <div class="row"><h1>Mode 7<span>One Player</span></h1><a class="download" download="worlds.sfc" data-file="worlds.sfc">Download ROM</a></div>
 <div class="split"><section>
 <div id="console">
-<div class="handheld" id="padbar"><strong>VORTEX</strong><button id="sound" disabled>Sound</button><button id="guide">How to play</button></div>
+<div class="handheld" id="padbar"><strong>VORTEX</strong><button id="padSound" disabled>Sound</button><button id="guide">How to play</button></div>
 <div id="screen"><div class="stage" id="stage"></div></div>
 <div class="handheld" id="tip"><span>Press <b>START</b>. Hold <b>A</b> and steer into the sun twice.</span><span> Carry it through the gold beacons.</span></div>
 <div class="handheld" id="pad" role="group" aria-label="Super NES controller">
@@ -242,7 +242,7 @@ if(!mode){
  // One controller on port 1. The cartridge owns every game state, including pause.
 function installJoypad(){
  document.body.classList.add('touch');
- const pad=el('pad'),cross=el('cross'),sound=el('sound');
+ const pad=el('pad'),cross=el('cross'),sound=el('padSound');
  const buttons=new Map([...pad.querySelectorAll('[data-pad]')].map(b=>[Number(b.dataset.pad),b]));
  const fingers=new Map(),pressed=new Map(),timers=new Map();
  let emulator;
