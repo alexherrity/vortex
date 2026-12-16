@@ -2,6 +2,11 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VORTEX • Super NES</title>
+<meta name="theme-color" content="#090e23">
+<meta name="description" content="Play VORTEX for Super NES. Catch the sun and twist five worlds with Mode 7. Touch, gamepad or keyboard.">
+<meta property="og:title" content="Play VORTEX • Super NES">
+<meta property="og:description" content="Seven seconds till sundown. Can you catch the sun?">
+<meta property="og:image" content="https://vortex.alexherrity.com/sundown.jpg">
 <link rel="icon" href="data/sprite2.png">
 <style>
 :root{color-scheme:dark;--gold:#ffce72;--water:#82efda;--muted:#9aa8bc;--line:#242e3e;--dark:#090d15;--light:#edf4ff}*{box-sizing:border-box}
@@ -61,12 +66,93 @@ aside summary{font-weight:bold}aside :focus-visible{outline-color:#9b1224}
 @media(max-width:650px){nav{font-size:14px;gap:14px}.row{margin:12px 0 15px}h1{font-size:21px}.brand{font-size:30px}.download{font-size:12px}}
 @media(max-width:380px){nav{font-size:12px;gap:9px}.brand{font-size:26px}aside{padding:13px}.browse{gap:12px}}
 @media(min-width:811px){.split>section{position:sticky;top:15px}}
+.handheld{display:none}
+.touch main{width:100%;max-width:none}
+.touch .split{display:block}
+.touch .split>section{position:static}
+.touch:not(.reading) :is(header,.row,footer,.foot,aside),.reading #console{display:none}
+.touch:not(.reading){overflow:hidden;overscroll-behavior:none;min-height:0}
+.touch #console{
+  --size:min(44vw,31dvh,250px);--gap:clamp(6px,1.7dvh,22px);
+  width:min(100%,760px);height:100vh;height:100dvh;margin:auto;
+  padding:0 3vw max(9px,env(safe-area-inset-bottom));display:grid;
+  grid-template-rows:46px minmax(0,1fr) auto auto;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent
+}
+.touch #padbar{display:flex;align-items:center;justify-content:space-between;gap:12px;font:bold italic 14px Arial;color:var(--gold)}
+#padbar strong{font:italic 1000 25px/1 Arial,sans-serif;letter-spacing:-.06em;color:#ff344d;text-shadow:2px 2px #010311;margin-right:auto}
+#padbar button{min-height:44px;padding:0 4px}
+.touch #screen{position:relative;container-type:size;display:grid;place-items:center}
+.touch #stage{width:min(100cqw,133.33cqh);aspect-ratio:4/3;box-shadow:0 0 0 3px #020515,0 0 0 4px #64799c;pointer-events:none}
+.touch #stage #game{position:absolute;inset:0}
+.touch #stage :is(.ejs_virtualGamepad_parent,.ejs_virtualGamepad_open,.ejs_menu_bar,.ejs_popup_container){display:none!important}
+.touch #tip{display:block;font-size:clamp(13px,3.5vw,17px);text-align:center;text-wrap:balance;padding:var(--gap) 0;line-height:1.35}
+.touch #pad{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;justify-items:center;row-gap:clamp(var(--gap),calc((100dvh - 164vw)*.19),4dvh);padding-bottom:clamp(var(--gap),calc((100dvh - 158vw)*.42),10dvh)}
+#pad button{display:grid;place-items:center;text-align:center;color:#fffce8;font:bold italic 18px Arial;text-transform:uppercase;
+  background:linear-gradient(#435680,#233354);box-shadow:inset 0 2px 1px #ffffff4a,0 4px 0 #02071a,0 0 0 2px #070e24}
+#pad>button{border-radius:10px;width:88%;height:44px}
+#pad :is(#start,#select){border-radius:24px;font-size:clamp(12px,3.2vw,16px);letter-spacing:.04em}
+#pad #start{background:linear-gradient(#ffe68b,#ecaa34);color:#1d1a2d}
+#cross,#face{width:var(--size);aspect-ratio:1;position:relative;grid-column:span 2}
+#pad :is(#cross,#face) button{position:absolute;width:37%;height:37%;left:31.5%;top:0;border-radius:8%;font:900 clamp(18px,5vw,32px) Arial}
+#pad #face button{border-radius:50%;background:linear-gradient(145deg,#adbdff,#6271c2);color:#101842}
+#pad #face [data-pad="8"]{background:linear-gradient(145deg,#ff5a5c,#c70826);color:white;font-size:clamp(23px,6vw,36px)}
+#pad #face [data-pad="0"]{background:linear-gradient(#7764d1,#48309b);color:white}
+#pad :is(#cross,#face) button:nth-child(2){top:63%}
+#pad :is(#cross,#face) button:nth-child(3){left:0;top:31.5%}
+#pad :is(#cross,#face) button:nth-child(4){left:63%;top:31.5%}
+#cross:after{content:"";position:absolute;inset:29%;background:radial-gradient(circle,#172441 22%,#2e4066 24%,#354976 50%);border-radius:50%;pointer-events:none}
+#pad button.held{filter:brightness(1.45);transform:translateY(3px);box-shadow:0 0 0 2px #ffce72}
+#pad[aria-busy=true]{opacity:.55}
+.reading main{width:93%;max-width:740px;padding-bottom:18px}
+.reading aside{max-width:none;margin-top:15px}
+.reading #back{display:block;position:sticky;top:0;z-index:2;background:#152346;color:var(--gold);width:100%;padding:14px;text-align:center;font-weight:bold}
+@media (orientation:landscape){
+ .touch #console{--size:min(22vw,53dvh,225px);--side:calc(var(--size) + 2vw);
+   width:100%;grid-template-columns:var(--side) minmax(0,1fr) var(--side);grid-template-rows:minmax(0,1fr) auto;
+   padding:9px 0 max(8px,env(safe-area-inset-bottom))}
+ .touch #screen{grid-area:1/2}
+ .touch #pad{display:contents}
+ .touch #padbar{grid-area:2/2;justify-content:space-evenly;gap:5px;min-height:44px}
+ #padbar strong{margin:0;font-size:19px}
+ .touch #tip{display:none}
+ #pad #cross,#pad #face{grid-area:1/1/3/2;align-self:center;justify-self:center}
+ #pad #face{grid-column:3}
+ #pad>button{grid-area:1/1;align-self:start;justify-self:center;max-width:165px}
+ #pad #right,#pad #start{grid-column:3}
+ #pad #start,#pad #select{grid-row:2;align-self:end}
+}
+@media (orientation:landscape) and (max-width:700px){#padbar strong{display:none}}
+
+#power{position:absolute;inset:0;margin:auto;width:min(100cqw,133.33cqh);height:auto;aspect-ratio:4/3;
+  background:#030714 center/cover;box-shadow:inset 0 0 0 100vmax #05091c77;image-rendering:pixelated;
+  font:italic 900 clamp(18px,7cqw,34px) Arial,sans-serif;color:#ffe275;text-align:center;
+  text-transform:uppercase;text-shadow:2px 3px #030617,0 0 9px #000;-webkit-tap-highlight-color:transparent}
+#power:disabled{background-image:none!important;pointer-events:none;font-size:16px}
+
 </style></head><body><main>
 <header><a class="brand" href="./" id="brand">VORTEX</a>
 <nav><a href="?play">Play</a><a href="?watch">Watch</a><a href="?music">Music room</a></nav>
 <div class="meta">SUPER NES &nbsp; • &nbsp; 32 MEG</div></header>
 <div class="row"><h1>Mode 7<span>One Player</span></h1><a class="download" download="worlds.sfc" data-file="worlds.sfc">Download ROM</a></div>
-<div class="split"><section><div class="stage" id="stage"></div><div id="transport"></div><div class="foot"><small id="stamp"></small><a id="action" href="?watch">Watch a run ↗</a></div></section>
+<div class="split"><section>
+<div id="console">
+<div class="handheld" id="padbar"><strong>VORTEX</strong><button id="sound" disabled>Sound</button><button id="guide">How to play</button></div>
+<div id="screen"><div class="stage" id="stage"></div></div>
+<div class="handheld" id="tip"><span>Press <b>START</b>. Hold <b>A</b> and steer into the sun twice.</span><span> Carry it through the gold beacons.</span></div>
+<div class="handheld" id="pad" role="group" aria-label="Super NES controller">
+<button data-pad="10" id="left">L</button><button data-pad="2" id="select">Select</button>
+<button data-pad="3" id="start">Start</button><button data-pad="11" id="right">R</button>
+<div id="cross" role="group" aria-label="D-pad">
+<button data-pad="4" aria-label="Up">▲</button><button data-pad="5" aria-label="Down">▼</button>
+<button data-pad="6" aria-label="Left">◀︎</button><button data-pad="7" aria-label="Right">▶︎</button>
+</div>
+<div id="face">
+<button data-pad="9">X</button><button data-pad="0">B</button><button data-pad="1">Y</button><button data-pad="8">A</button>
+</div>
+</div>
+</div>
+<button class="handheld" id="back">◀ Back to the game</button><div id="transport"></div><div class="foot"><small id="stamp"></small><a id="action" href="?watch">Watch a run ↗</a></div></section>
 <aside id="info">
 <div class="label">Vortex &nbsp; • &nbsp; Instruction booklet</div>
 <h2>Keep the sun alive.</h2>
@@ -153,6 +239,109 @@ el('hash').textContent=s.sha.slice(0,12);
 for(const a of document.querySelectorAll('[data-file]'))a.href=local(a.dataset.file);
 const clock=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
 if(!mode){
+ // One controller on port 1. The cartridge owns every game state, including pause.
+function installJoypad(){
+ document.body.classList.add('touch');
+ const pad=el('pad'),cross=el('cross'),sound=el('sound');
+ const buttons=new Map([...pad.querySelectorAll('[data-pad]')].map(b=>[Number(b.dataset.pad),b]));
+ const fingers=new Map(),pressed=new Map(),timers=new Map();
+ let emulator;
+ const guide=el('guide');
+ guide.disabled=true;
+ el('info').before(el('back'));
+ const power=document.createElement('button');
+ power.id='power';power.disabled=true;
+ power.textContent='Loading…';
+ el('screen').appendChild(power);
+ if(assets['2.png'])power.style.backgroundImage='url("'+local('2.png')+'")';
+ pad.setAttribute('aria-busy','true');
+ window.EJS_defaultOptions['virtual-gamepad']='disabled';
+ window.EJS_onGameStart=()=>{
+   emulator=window.EJS_emulator;
+   power.disabled=false;power.textContent='▶ Tap to play';
+   if(emulator.Module?.AL?.currentCtx?.audioCtx?.state==='running')ready();
+   guide.disabled=sound.disabled=false;
+   sound.textContent=emulator.muted?'Sound on':'Mute';
+ };
+ // Mobile WebKit may suspend OpenAL until the end of the first tap.
+ function ready(){
+   power.remove();pad.setAttribute('aria-busy','false');
+ }
+ function unlock(){
+   if(!emulator)return;
+   const audio=emulator?.Module?.AL?.currentCtx?.audioCtx;
+   if(audio && (audio.state==='suspended'||audio.state==='interrupted'))audio.resume().then(ready).catch(()=>{});
+   else if(power.isConnected)ready();
+ }
+ for(const type of ['touchend','pointerup','click'])document.addEventListener(type,unlock,{capture:true,passive:true});
+ sound.onclick=()=>{
+   emulator.setVolume(emulator.muted?(emulator.volume||.5):0);
+   sound.textContent=emulator.muted?'Sound on':'Mute';
+ };
+ function send(id,value){
+   emulator.gameManager.simulateInput(0,id,value);
+   buttons.get(id).classList.toggle('held',!!value);
+   if(value)pressed.set(id,performance.now());
+   else pressed.delete(id);
+ }
+ function sync(){
+   const wanted=new Set([...fingers.values()].flat());
+   for(const id of wanted){
+     clearTimeout(timers.get(id));timers.delete(id);
+     if(!pressed.has(id))send(id,1);
+   }
+   for(const [id,since] of pressed){
+     if(wanted.has(id)||timers.has(id))continue;
+     // Keep a short tap visible to the next joypad poll. Never extend a direction into a turn.
+     const wait=(id>=4&&id<=7&&[4,5,6,7].some(k=>wanted.has(k)))?0:50-(performance.now()-since);
+     if(wait>0)timers.set(id,setTimeout(()=>{timers.delete(id);send(id,0)},wait));
+     else send(id,0);
+   }
+ }
+ function steer(e){
+   const r=cross.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   const keys=[];
+   if(Math.abs(x)>Math.max(.075,Math.abs(y)*.42))keys.push(x<0?6:7);
+   if(Math.abs(y)>Math.max(.075,Math.abs(x)*.42))keys.push(y<0?4:5);
+   fingers.set(e.pointerId,keys);sync();
+ }
+ pad.onpointerdown=e=>{
+   e.preventDefault();
+   if(!emulator||power.isConnected||e.button!==0)return;
+   const target=e.target.closest('#cross, #face, [data-pad]');
+   if(!target)return;
+   if(cross.contains(target)){
+     cross.setPointerCapture(e.pointerId);steer(e);
+   }else{
+     const button=e.target.closest('[data-pad]');
+     if(!button)return;
+     button.setPointerCapture(e.pointerId);
+     fingers.set(e.pointerId,[Number(button.dataset.pad)]);sync();
+   }
+ };
+ cross.onpointermove=e=>{if(fingers.has(e.pointerId))steer(e)};
+ pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{if(fingers.delete(e.pointerId))sync()};
+ pad.oncontextmenu=e=>e.preventDefault();
+ function release(){
+   fingers.clear();timers.forEach(clearTimeout);timers.clear();
+   for(const id of pressed.keys())send(id,0);
+ }
+ window.addEventListener('blur',release);
+ window.addEventListener('pagehide',release);
+ window.addEventListener('orientationchange',release);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
+ guide.onclick=()=>{
+   release();emulator.pause();
+   document.body.classList.add('reading');window.scrollTo(0,0);
+ };
+ el('back').onclick=()=>{
+   el('lesson').open=false;
+   document.body.classList.remove('reading');window.scrollTo(0,0);
+   emulator.handleResize();emulator.play();
+   emulator.elements.parent.focus({preventScroll:true});
+ };
+}
+
  const leaves=[...document.querySelectorAll('.leaf')];
  const tabs=[...document.querySelectorAll('.browse button')];
  const lesson=el('lesson');
@@ -211,6 +400,7 @@ if(!mode){
  setInterval(flush,5000);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
  window.addEventListener('pagehide',flush);
+ if(matchMedia('(pointer:coarse)').matches || (navigator.maxTouchPoints && !matchMedia('(pointer:fine)').matches)) installJoypad();
  const script=document.createElement('script');script.src=local('loader.js');document.body.appendChild(script);
 }else{
  document.querySelector('.split').classList.add('media');
