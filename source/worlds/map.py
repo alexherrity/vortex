@@ -1,0 +1,130 @@
+"""Rooms name the material, path, enemies and ordered physical objectives."""
+# Materials 0 stone 1 ember 2 sea 3 muscle 4 glass 5 moon 6 copper 7 nova.
+# Enemy flags 1 spines, 2 pursuer, 4 crossfire, 8 tide, 16 drift,
+# 32 duelling emitters, 64 unstable belt, 128 extra spines.
+# D recatch, LCR beacon, lcr break a seal, O glide, S ranged,
+# U and V reversed and front beacons, J and K links, B and M crown,
+# W serpent. The script only sets goals, never the path.
+rooms=[
+('FIRST LIGHT',0,0,0,'DDLCRD'),
+('BEACON ROW',0,0,0,'CLRLCDORL'),
+('BACKSWING',1,0,1,'DCLCRLDRCL'),
+('SKY HAMMER',1,1,0,'DOScclSrD'),
+('THE SENTINEL',1,1,4,'OSBBODBB',1),
+('TURNING HALL',0,1,5,'DLcROCrlLDrR'),
+('HIGH ROAD',0,3,1,'OOLSrRLLDrrC'),
+('FALLING SPAN',1,3,3,'DLRCLDOOcRCC'),
+('CROSSFIRE',0,1,37,'OScCOlrrSODL'),
+('THE ARCHITECT',1,0,5,'DBBRlBLrBB',2),
+('THE PRESS',0,3,7,'CRrlBOBSlcBB',2),
+('THE COLLAPSE',1,3,37,'DDSBBrClBBSD',2),
+('HIGH WATER',2,2,8,'DOORLCLDORO'),
+('DRIFT ISLES',2,2,25,'ODRLrCLlDOLS'),
+('PHASE SHOAL',2,2,26,'DROLCLSORDSl'),
+('REEF BREAK',2,3,13,'SOrRcRCLrOSS'),
+('THE ISLAND',2,4,24,'ODLROSDRLCOD'),
+('DEEP BREATH',3,3,8,'DODOSClLRlOD'),
+('THE GILLS',3,4,27,'SclSOCrSrSrC'),
+('PULSE CHAMBER',3,2,29,'ODSlRClLOSCS'),
+('TEMPEST',2,4,47,'LRlSlcSRODDO'),
+('LEVIATHAN',2,2,29,'BOBSrlBCRBB',3),
+('INSIDE THE EYE',3,3,27,'DSOBrBlBlBSB',3),
+('THE EXHALE',2,4,13,'OBBDLRBSCBBD',3),
+('SILVER GATE',4,0,0,'DOUVUVLUVRD'),
+('TWO SKIES',5,5,1,'DLUVUrLVORUS'),
+('HALL ABOVE',4,5,19,'OUVlRrVLCUVD'),
+('HALL BELOW',5,1,13,'RrULVSSUVCSD'),
+('THE PROCESSION',4,5,37,'SlrUVlVORSUS'),
+('FALLING LIGHT',5,4,53,'DOULRUVSlScU'),
+('WINTER GLASS',4,3,9,'DULVURLUVSCO'),
+('DARK PARADE',4,5,131,'OUlVRUVDcrUV'),
+('MIRROR STORM',5,2,27,'DOCUVSSCVllU'),
+('SOVEREIGN PAIR',4,5,37,'UBMUVBMSBM',4),
+('OUT OF TIME',5,3,13,'OLVMBUlBVMBS',4),
+('ONE SHADOW',4,5,23,'UMBVMBUSMBMD',4),
+('JOIN THE ENDS',6,0,0,'DRJKCJKLJKD'),
+('SHORT CIRCUIT',6,6,3,'DJKULJKVROSJ'),
+('THE LONG WAY',6,3,67,'OJKCLrUJrLVK'),
+('ORBIT MILL',6,6,21,'OSJrKlUSJKOV'),
+('BENT SPINDLE',1,1,73,'DSJUKVDrJKSO'),
+('FLYWHEEL',6,6,45,'DUJSLKVOJSKL'),
+('MOVING CITY',6,4,83,'JKLUVKJlrSOD'),
+('THE ESCAPEMENT',1,6,135,'UJKROlVJUKSC'),
+('COPPER FLOOD',6,6,95,'JKSSJUDKVrSO'),
+('OUROBOROS',6,6,5,'JKWULWJKWB',5),
+('TAIL CHASER',1,3,11,'JWKSWUKJWVW',5),
+('INFINITY',6,6,69,'UWJKWVWSJWWD',5),
+('AFTERIMAGE',7,7,8,'DOLCDrSUJKVO'),
+('FRAGMENTS',0,5,29,'SOJUlrSKULVC'),
+('LIVING CIRCUIT',3,2,71,'JSDUKrLOVJSK'),
+('CONVERGENCE',7,7,53,'DRlUJVKSOUKC'),
+('ASCENT',5,3,155,'DOUJKVJKrlOS'),
+('THE WEAVER',7,1,39,'BUJMBSlKMBV',6),
+('STOLEN PATH',4,6,87,'JMKUBSDJMBKB',6),
+('COUNTERPULL',7,7,109,'UBVMJSKUMBBM',6),
+('FIRST STONE',0,0,5,'DLCRJKOUVSSD'),
+('THE HARVESTER',7,4,47,'BJKSUBlVKMBS',7),
+('UNWIND',6,7,91,'MBJUKVBSJMWB',7),
+('LET THERE BE',7,7,121,'DOUSJVKSMBBD',7),
+]
+ops='DLCRlcrOSUVJKBMW'
+texts=dict(rollB='L OR R   TURN YOUR SIDE',warning='THE SKY WILL TURN',defend='RELEASE A TO RETURN FIRE',heartShot='RELEASE A AT THE HEART',ret0='TEMPLE RELIT',ret1='TIDE RESTORED',ret2='CITADEL RELIT',ret3='ENGINE ONLINE',ret4='ORIGIN RELIT',chapterTag='CHAPTERS',coda='GIVE THE SUN BACK',before='BEACON ONLINE',six='FIVE WORLDS SAVED',starWay='LIGHT THE WHITE STAR',crack='SHOOT BLUE   RELEASE',bloom='LET GO NEAR THE FLOWER',endStar='A SKY FOR EVERY WORLD',
+    steer='D PAD   STEER',cpad0='A   PULL',cpad1='RELEASE A   FIRE',cpad2='B   FLIP',
+    cpad3='L R   TURN',cpad4='Y   ECHO',musicPad='X   MUSIC',pausePad='START   PAUSE',
+    useFx='RIGHT   FX ON',noFx='RIGHT   FX OFF',safe='DOWN   RELAXED',classic='DOWN   STANDARD',
+
+    bye='START   DONE',echoHint='ECHO THE WHITE STAR',
+    goEcho='MEET THE WHITE STAR',castEcho='TAP Y TO ECHO',onTape='REPLAYING THE SUN',twoSuns='TWO SUNS',
+    rebuild0='REBUILD THE TEMPLE',rebuild1='CALL BACK THE TIDE',rebuild2='REUNITE THE TWINS',rebuild3='RESTART THE ENGINE',rebuild4='LIGHT THE SKY',
+    script0='THE LAST SUN',script1='A CITY IN SHARDS',script2='A DIVIDED SKY',script3='TWO SUNS',script4='TIME RUNS BACK',
+    script5='THE SEA WATCHES',script6='A SUN WITHIN',script7='SEAL THE COIL',script8='TAKE THE THREAD',script9='GUIDE THEM HOME',
+    tell1='FIRE AT THE OPEN EYE',tell2='TURN TO LINE UP A SHOT',tell3='RETURN THE RED PULSE',tell4='LIGHT BOTH SIDES',tell5='CLOSE ITS CIRCUIT',tell6='WATCH THE NEXT TURN',tell7='RETURN ITS OWN FIRE',
+    north='ABOVE FOR A CALM SKY',south='BELOW FOR A DEEP SKY',tips='CONTROLS',soft='RELAXED',hard='ARCADE',normal='STANDARD',
+    settings='SETTINGS',mapHint='CHOOSE A CHAPTER',help='Y  INTRO    SELECT  HELP',
+    crest='STARS RETURNED',restored='WORLD RESTORED',trueEnd='FIVE WORLDS ONE SUN',newLight='A NEW SKY',
+    after='ECHO HIT',skyLive='POWER THE LIT BEACON',skyshot='RELEASE A TO BREAK BLUE',skyhold='HOLD A TO CRUSH',skyopen='RELEASE A BY THE FLOWER',skyflip='TAP B TO FLIP',skylink='JOIN THE PURPLE GATES',skyreturn='RELEASE NEAR A SPARK',skycore='HIT THE HEART LAST',skyveil='WAIT FOR THE EYE',skylit='SUN PATH',skydeep='DEEP PATH',skyline='HOLD A TO CATCH',skypair='FIRST HIT PICKS A PATH',skybreak='CIRCUIT LIVE',skywin='KEEP DIVING',skyback='TURN BACK THE FIRE',skychain='CHAIN',skytele='THROUGH THE SEAM',skypull='CARRY SUN TO GOLD BEACON',skyroll='L OR R   TURN ONE SIDE',skyready='RELEASE A NOW',sun='STEER TO SUN   HOLD A',pull='HOLD A   CATCH THE SUN',gold='CARRY SUN TO GOLD BEACON',
+    toss='LET GO TO FIRE',aim='RELEASE D PAD THEN A',back='RELEASE A TO REWIND',returning='HOLD A TO RECALL',
+    moon='TAP B TO FLIP',moonlit='POWER THE LIT BEACON',join='TOUCH PURPLE TO LINK',linked='FOLLOW THE LINK',
+    boss='RELEASE A TO HIT THE EYE',coil='HOLD A NEAR THE HEAD',
+    damage='HIT   DODGE RED',retry='BROKEN   RETRYING',chain='LINKED',shot='BANK SHOT',
+    block='RETURNED',heal='RESTORED',gem='SECRET FOUND',flip='MIRRORED',close='CONNECTED',
+    title='VORTEX',trail='FREE DIVE',resume='RESUME',home='RETURN TO TITLE',music='MUSIC ROOM',again='RESTART',
+    on='MUSIC ON',off='MUSIC OFF',pause='PAUSED',cont='CONTINUE',new='SUN RUN',
+    atlas='STAGE SELECT',locked='LOCKED',play='START TO PLAY',select='UP DOWN   START',free='FREE DIVE   SELECT EXIT',
+    end='RELEASE A TO BRING DAWN',complete='THE SKY RETURNS',created='A VORTEX ADVENTURE',credit='YOU BROUGHT BACK THE SUN',
+    lost='FALLS',time='TIME',found='SECRETS',finish='START   CHAPTERS',best='BEST TIME',
+    c1='BROKEN TEMPLE',c2='LIVING OCEAN',c3='INVERTED CITADEL',c4='INFINITE ENGINE',c5='THE ORIGIN',
+    listen='LEFT RIGHT   SELECT BACK',danger='RELEASE TO REPEL',skip='SHORTCUT',volume='SOUND',
+    tune1='SLIPSTREAM',tune2='UNDERTOW',tune3='AFTERIMAGE',tune4='ROTOR',tune5='FIRST LIGHT',tune6='RED GIANT',tune7='HOMECOMING',tune8='NIGHT FLIGHT',
+    open='HOLD A AND STEER',hint='SELECT   MENU',crash='COIL BROKEN',rewind='REWIND',stars='STARS',clear='CLEAR',won='JOURNEY COMPLETE',
+    ride='CATCH THE WILD SUN', exit='SELECT   RETURN',retrytip='RELEASE TO SHOOT RED',caught='CATCH THE SUN AGAIN',rush='SUN RUSH',timeup='TIME UP',againRush='START   TRY AGAIN',count='SUNS',bestRush='BEST',refuel='CATCH SUNS TO ADD TIME',triple='THREE SUNS',solo='ONE PLAYER',red='AVOID RED SPIKES')
+texts.update(survival='SURVIVAL',gauntlet='BOSS RUSH',arcades='ARCADE',standard='SUN RUN',expert='EXPERT',
+    popup='SUN OUT',recharge='LIGHT BEACONS FOR TIME',defeat='OUT OF LIGHT',winner='ALL SIX DEFEATED',retrySun='LIGHT RESTORED',
+    mainQuest='LIGHT ALL THE BEACONS',quest1='KEEP THE WALLS APART',quest2='RELEASE ON THE CREST',quest3='USE YOUR REFLECTION',quest4='LINK GATES FOR SPEED',quest5='BAIT THE HARVESTER',
+    learn1='HITS PUSH THEM BACK',learn2='THROW FOR DOUBLE SCORE',learn3='BOTH SUNS CAN SCORE',learn4='RIDE THE GOLD BOOST',learn5='DODGE THE CROSSHAIR',
+    empty='NO RECORD',place='RANK',aces='PERFECT',bestCombo='TOP CHAIN',recordSet='NEW RECORD',result='STAGE CLEAR',chain16='MAX CHAIN',quick='PERFECT CATCH',
+    cash='BANK SHOT',mirrorWin='TWIN HIT',tideWin='SURF BONUS',spun='TURBO',steal='DODGE THE MARK',bounceWin='RETURN BONUS',bonusTime='SUN BONUS',doubleWin='DOUBLE ECHO',
+    flood='CREST',rip='TIDE',turnNow='TURN NOW',comboDrop='CHAIN LOST',safety='PRACTICE',prepare='CATCH THE SUN TWICE',tryPad='Y RETRY   START NEXT',
+    runAgain='START TO RETRY',sty='STAGE',runScore='SCORE',goRank='PLAY FOR RANK',lamp='SAVE THE SUN',victory='ALL WORLDS RESTORED',
+    offer='CLEAR TO UNLOCK EXPERT',expPad='B EXPERT',selectStage='LEFT RIGHT   STAGE',hardPad='B STANDARD',
+    titleGoal='EACH HIT ADDS SUNLIGHT',arcPlay='LINK THREE TO HEAL',endlessTip='EACH HIT BUYS TIME',lossTitle='RUN OVER',goBattle='BEAT ALL SIX BOSSES',goSurvive='LAST AS LONG AS YOU CAN',
+    chainLabel='BEST MULTI',expertClear='EXPERT CLEAR',clockHelp='ZERO LIGHT ENDS THE RUN',howPlay='KEEP YOUR SUN ALIVE',
+    tapPad='PRESS A TO LAUNCH',bonusStar='NO DAMAGE',mark='TIME BONUS',reach='NEXT',sReq='RANK S   NO DAMAGE',ramp='CHAIN HITS TO REFUEL',chainHeart='HEAL AT TIMES EIGHT',brief='KEEP THE SUN ALIVE',caution='MISS AND THE SUN FADES',vault='CRYSTAL',sScore='S TARGET',ace='PERFECT RUN',sRate='S RANK',highLabel='HIGH SCORE',
+    doneRank='RANK S',gradeA='RANK A',gradeB='RANK B',gradeC='RANK C',tag='SUNLIGHT',stageNum='STAGE',beatClock='CHASE THE SUN',bestRank='PERSONAL BEST',
+    playHint='UP DOWN   START',safeTitle='RELAXED   NO RECORDS',restartFull='RETRY STAGE',goTime='OUT OF TIME',chainWin='LINK BONUS',
+    collapse='TEMPLE CLOSING',invLabel='BOTH SIDES LIVE',pump='LIFT OFF FOR TURBO',enemyTag='HARVESTER LOCK',side='SIDE SWITCH',sunrise='BACK IN THE LIGHT')
+def campaign(words):
+    assert len(rooms)==60
+    data=bytearray(4096)
+    for i,(name,skin,shape,foes,seq,*boss) in enumerate(rooms):
+        assert len(seq)<=16 and len(name)<=16
+        addr=i*64
+        data[addr:addr+16]=words(skin,shape,foes,len(seq),boss[0] if boss else 0,i//12,(i+1)%12,0)
+        data[addr+16:addr+16+2*len(seq)]=words(*(ops.index(c) for c in seq))
+        texts['room'+str(i)]=name
+    defs=''
+    for i,(name,line) in enumerate(texts.items()):
+        assert len(line)<=24
+        defs+=f'cap_{name}={i}\n'
+        data+=bytes([128-4*len(line),len(line)])+bytes(32+ord(c) for c in line.ljust(30))
+    return data,defs

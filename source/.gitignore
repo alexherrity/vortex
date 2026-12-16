@@ -1,0 +1,5 @@
+.tools/
+build/
+dist/
+worlds/build/
+__pycache__/

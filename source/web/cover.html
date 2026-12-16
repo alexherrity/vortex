@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VORTEX • Seven seconds till sundown!</title>
+<meta name="description" content="Catch the sun. Twist whole worlds with Mode 7. Play VORTEX for Super NES or download the original 32-megabit Game Pak.">
+<meta name="theme-color" content="#090e23"><meta property="og:title" content="VORTEX • Seven seconds till sundown!">
+<meta property="og:description" content="Five worlds shared one sun. Then the Harvester came. Play the complete Super NES game.">
+<link rel="icon" href="data/sprite2.png">
+<style>
+*{box-sizing:border-box}
+html{background:#080d20;color:#fff6e2;font:18px/1.23 Georgia,"Times New Roman",serif}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#334370 0%,#101a38 57%,#040718 98%)}
+main{width:min(1100px,96vw,142svh);display:grid;grid-template-columns:52fr 48fr;box-shadow:0 15px 44px #000c,0 0 0 2px #5e6c86,0 0 0 5px #040516;margin:3vh 0;container-type:inline-size}
+a{color:inherit}a:hover,a:focus-visible{color:white;text-decoration-color:#f32c3f}a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #fed65b;outline-offset:4px}
+.cover{position:relative;display:block;color:white;isolation:isolate}
+.cover img{display:block;width:100%;height:auto}
+.right{background:linear-gradient(117deg,#293967,#14224a 30%,#080f28 95%);border-left:3px solid #070c1a;padding:2.5cqw 2.6cqw 2cqw;display:flex;flex-direction:column;justify-content:space-between;gap:.9cqw;min-width:0}
+.band,.details,.links,footer,.play,button,.info{font-family:Impact,"Arial Narrow","Helvetica Neue",Arial,sans-serif;text-transform:uppercase}
+.band{font-weight:900;display:flex;align-items:center;justify-content:space-between;font-size:2.45cqw;line-height:1;font-style:italic;letter-spacing:-.045em;white-space:nowrap;text-shadow:2px 2px #040b22}
+.band:before,.band:after{content:"";height:1.73cqw;width:17%;background:repeating-linear-gradient(#ff263c 0 .27cqw,transparent .27cqw .49cqw);transform:skewX(-16deg)}
+.tv{position:relative;border:.55cqw solid #030411;box-shadow:0 0 0 1px #667691,2px 3px 0 2px #050816;overflow:hidden;background:black}
+video{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#000}
+button{display:block;width:100%;cursor:pointer;font-size:1.28cqw;letter-spacing:.075em;padding:.64cqw;border:0;border-top:1px solid #6775a2;background:#1c2d51;color:#fff7e1;font-weight:800}
+button:hover{background:#304276}
+button span,.links a:before{color:#ffc445}
+.play{display:block;background:linear-gradient(#ff4550 0%,#e61930 54%,#bb1029);border:2px solid #ff7781;border-bottom-color:#8a0a22;box-shadow:0 .36cqw 0 #560e25,.32cqw .58cqw #03061a;transform:skew(-9deg);margin:.3cqw .6cqw .6cqw;text-align:center;text-decoration:none;font-size:3.05cqw;line-height:1.5;font-weight:950;letter-spacing:-.02em;text-shadow:2px 3px #79162b}
+.play:hover{background:#ff3345}.play:before{content:"▶";font-size:.72em;color:#ffe556;vertical-align:.09em;margin-right:.45em}
+.details{font:bold 1.2cqw/1.4 Arial,sans-serif;text-align:center;color:#f8d375;letter-spacing:.1em}
+.links{display:flex;justify-content:space-between;gap:6px;align-items:center;line-height:1.35;font:bold italic 1.6cqw Arial,sans-serif;letter-spacing:-.04em}
+.links a{text-underline-offset:4px;text-decoration-thickness:1px}.links a:before{content:"■";color:#ff3949;font-style:normal;font-size:.84em;margin-right:.34em}
+footer{border-top:1px solid #5d6987;padding-top:1.3cqw;text-align:center;display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:1.14cqw;letter-spacing:.05em;color:#d3dfef}
+footer strong{color:#ffdc7f;font:italic bold 1.8cqw/1 "Times New Roman",serif;text-transform:none;letter-spacing:-.02em}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+main{width:min(100%,570px);margin:0 auto;display:flex;flex-direction:column}
+.cover{max-height:min(104cqw,70svh);overflow:hidden}.cover img{margin-top:-1%}
+.right{padding:5cqw 6cqw;gap:4.2cqw;border-left:0;border-top:3px solid #070a14}
+.play{order:-2;font-size:6.4cqw}.details{order:-1;font-size:2.55cqw}.band{font-size:4.9cqw}
+.band:before,.band:after{height:3.6cqw;background:repeating-linear-gradient(#ff263c 0 .55cqw,transparent .55cqw 1cqw)}
+.links{font-size:3.3cqw}.tv{border-width:1.2cqw}button{font-size:3cqw;padding:2cqw}footer{font-size:2.6cqw;padding-top:4cqw}footer strong{font-size:4.2cqw}
+}
+</style></head>
+<body><main>
+<a class="cover" href="player.html?play" aria-label="Play Vortex"><img src="sundown.jpg" width="1086" height="1448" alt="VORTEX. Seven seconds till sundown! A lone ship dives toward the sun in the Harvester’s grasp."></a>
+<section class="right" aria-label="Game and extras">
+<div class="band">Super NES &nbsp;•&nbsp; Mode 7</div>
+<div class="tv">
+<video aria-label="Vortex teaser" width="640" height="480" style="height:auto" controls muted loop playsinline autoplay preload="metadata" poster="data/0.png" src="teaser.mp4?v=@@VERSION@@"></video>
+<button type="button"><span>▶</span> Watch the TV spot with sound</button>
+</div>
+<a class="play" href="player.html?play">Play Vortex</a>
+<div class="details">32 Meg &nbsp; &#9733; &nbsp; 60 Stages &nbsp; &#9733; &nbsp; One Player</div>
+<nav class="links"><a href="player.html?watch">Replay</a><a href="player.html?music">Music room</a><a href="VORTEX.pdf">Poster</a></nav>
+<footer><strong>Catch the sun!</strong><a href="data/worlds.sfc?v=@@VERSION@@" download="Vortex.sfc">Download ROM</a><a href="teaser.mp4?v=@@VERSION@@" download="Vortex.mp4">TV spot</a></footer>
+</section></main>
+<script>
+const tv=document.querySelector('video'), button=document.querySelector('button');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){tv.autoplay=false;tv.pause()}
+button.onclick=()=>{tv.currentTime=0;tv.muted=false;tv.play().catch(()=>{tv.controls=true})};
+tv.onvolumechange=()=>button.innerHTML='<span>▶</span> '+(tv.muted?'Watch the TV spot with sound':'Replay the TV spot');
+</script></body></html>
