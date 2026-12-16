@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VORTEX • Super NES</title>
+<link rel="icon" href="data/sprite2.png">
+<style>
+:root{color-scheme:dark;--gold:#ffce72;--water:#82efda;--muted:#9aa8bc;--line:#242e3e;--dark:#090d15;--light:#edf4ff}*{box-sizing:border-box}
+body{margin:0;background:var(--dark);color:var(--light);font:16px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(93%,1320px);margin:auto}header,nav,.row,.transport,footer,.foot,.brand{display:flex;align-items:center;gap:18px}header,footer,.row,.foot{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid var(--line)}.brand{gap:11px;text-transform:uppercase;font-weight:850;letter-spacing:-1px;font-size:21px}
+.brand svg{fill:var(--water);width:38px}nav{gap:29px;color:#a5b2c6;font-weight:600;font-size:15px}a{text-decoration:none;color:inherit}a:hover,button:hover{color:var(--water)}
+[aria-current]{color:white;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:9px}
+small,.meta,footer,.label,.download,kbd,time{font:600 12px/1.5 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em}
+small,footer,.meta,time{color:var(--muted)}.label{color:var(--water)}.row{margin:clamp(16px,3vh,34px) 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,4.4vw,66px);font-weight:760;letter-spacing:-.06em;line-height:1}
+h1 span{font-weight:380;color:var(--muted);font-size:.5em;letter-spacing:-.045em;margin-left:16px}
+h2{font-size:clamp(29px,2.6vw,39px);letter-spacing:-.04em;line-height:1.08;margin:10px 0 14px}p{color:#c3cfdf}
+.download{padding:12px 16px;border-radius:6px;background:var(--water);color:#06120d}.download:hover{background:white;color:black}
+.split{display:grid;grid-template-columns:minmax(0,min(63%,max(540px,calc((100vh - 236px)*1.333)))) minmax(0,1fr);gap:clamp(24px,4vw,65px);align-items:start}
+.stage{background:#000;aspect-ratio:4/3;overflow:hidden;position:relative}.stage canvas,.stage video,.stage img,#game{width:100%;height:100%;display:block;image-rendering:pixelated}
+.stage video,.stage img{object-fit:contain}.media .stage{aspect-ratio:8/7}.media{grid-template-columns:minmax(0,min(62%,max(510px,calc((100vh - 294px)*1.142)))) minmax(0,1fr)}
+.foot{margin-top:12px;flex-wrap:wrap;gap:6px}.foot a,summary{color:var(--water);font-size:14px;font-weight:560}
+aside{max-width:470px}b{color:var(--gold)}kbd{display:inline-block;text-align:center;border:1px solid #445268;border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:#17202e;color:#e9eef8;min-width:24px}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}
+th,td{text-align:left;padding:5px 9px 5px 0}th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+td:first-child{font-weight:700;color:var(--gold)}td:nth-child(2){white-space:nowrap}td:last-child{color:#c3cfdf;padding-right:0}
+details{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}summary,button{cursor:pointer}
+.book{display:grid;grid-template-columns:36px auto;gap:13px 9px;align-items:center;margin:20px 0}
+#lesson video{display:block;width:100%;aspect-ratio:4/3;background:black;margin-top:12px}
+.book img{width:32px;height:32px;image-rendering:pixelated}.book p{margin:0;font-size:14px}
+.browse{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:18px 0}.browse button{padding:0 0 8px;color:var(--muted);font-size:15px;font-weight:600;border-bottom:2px solid transparent}
+.browse button[aria-pressed=true]{color:var(--light);border-color:var(--gold)}
+.browse button:hover{color:var(--water)}
+details p{font-size:14px;margin-top:12px}.note{border-left:2px solid var(--gold);padding-left:14px;font-size:15px;margin:18px 0}
+footer{font-size:10px;border-top:1px solid var(--line);margin:32px 0 25px;padding-top:18px;flex-wrap:wrap}
+footer div{display:flex;gap:16px}button{border:0;color:inherit;background:transparent;font:inherit;padding:0;text-align:left}
+.transport{margin-top:12px;gap:10px}.transport button{background:#192230;padding:7px 11px;font-size:13px;min-width:62px;text-align:center;border-radius:4px}
+input{accent-color:var(--water);min-width:20px;flex:1}audio{width:100%;margin-top:14px}
+.track{display:flex;gap:18px;align-items:center;width:100%;padding:12px 5px;border-bottom:1px solid var(--line)}
+.track small:last-child{margin-left:auto}.track.active,.track.active small{color:var(--gold)}.list{margin-top:20px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:1040px){.split{grid-template-columns:56% 1fr;gap:24px}table{font-size:13px}h1 span{margin-left:9px}}
+@media(max-width:810px){.split{display:block}main{max-width:620px;width:92%}aside{max-width:none;margin-top:25px}header .meta{display:none}header{padding:15px 0}.brand{font-size:16px}.brand svg{width:29px}nav{gap:12px;font-size:13px}h1{font-size:36px}.download{font-size:10px;padding:9px 12px}.row{margin:20px 0}footer{gap:10px}footer div{gap:10px;flex-wrap:wrap}}
+@media(max-width:490px){h1 span{display:none}.brand{gap:5px}nav{font-size:12px;gap:10px}.transport{gap:5px}.transport button{padding:5px;min-width:50px}time{font-size:10px}.foot small{font-size:10px}}
+/* Game Pak and instruction booklet */
+:root{--water:#ffda72;--gold:#ffe07a;--light:#fff8e4;--muted:#c8d2ec;--dark:#090e23;--line:#44507a}
+body{font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% 10%,#23375f,#0b132e 65%,#070d1d);min-height:100vh}
+header{padding:10px 0;border:0;border-bottom:5px double #98aacd}
+.brand{display:block;color:#ff2539;font:italic 1000 clamp(32px,4vw,62px)/1 Impact,"Arial Black",Arial,sans-serif;letter-spacing:-.06em;text-shadow:2px 3px #010311,4px 5px #010311;transform:skew(-8deg)}
+nav{font:bold italic 19px Arial,sans-serif;color:#ffe5ae}nav a{padding:5px 0}
+.row{margin:15px 0}h1{font:italic 950 28px/1 Arial,sans-serif;text-transform:uppercase;letter-spacing:-.045em;display:flex;align-items:center}
+h1:before{content:"";display:block;margin-right:.15em;background:repeating-linear-gradient(#ed2440 0 3px,transparent 3px 5px);width:2em;height:.8em;transform:skew(-15deg)}
+h1 span{font:bold 13px Arial,sans-serif;letter-spacing:.08em}
+.download{font:bold italic 15px Arial,sans-serif;color:#fff5dc;background:#d11330;border-radius:0;box-shadow:3px 3px #040516;transform:skew(-7deg);padding:8px 15px}
+.split{gap:clamp(22px,3vw,44px)}.stage{box-shadow:0 0 0 5px #030516,0 0 0 6px #7286a6,7px 9px #050715}
+.foot{margin-top:19px}aside{background:#f8efd5;color:#11162b;padding:clamp(16px,2vw,26px);border-top:6px solid #db1935;box-shadow:5px 6px #02051a;--gold:#ab0c24;--muted:#434860;--light:#181c39;--water:#9b1224;--line:#c8bfa9}
+aside p,aside td:last-child{color:#192241}h2{font:bold italic clamp(28px,2.45vw,39px)/1 Georgia,serif;letter-spacing:-.045em}
+aside .label{letter-spacing:.09em}aside kbd{color:#fffcf1;background:#1a284f;border:0;border-bottom:2px solid #03091e;border-radius:2px}
+aside summary{font-weight:bold}aside :focus-visible{outline-color:#9b1224}
+.browse{gap:19px}.browse button{font-size:15px;font-weight:bold}.book img{background:#0c1734;outline:3px solid #0c1734}
+@media(max-width:650px){nav{font-size:14px;gap:14px}.row{margin:12px 0 15px}h1{font-size:21px}.brand{font-size:30px}.download{font-size:12px}}
+@media(max-width:380px){nav{font-size:12px;gap:9px}.brand{font-size:26px}aside{padding:13px}.browse{gap:12px}}
+@media(min-width:811px){.split>section{position:sticky;top:15px}}
+</style></head><body><main>
+<header><a class="brand" href="./" id="brand">VORTEX</a>
+<nav><a href="?play">Play</a><a href="?watch">Watch</a><a href="?music">Music room</a></nav>
+<div class="meta">SUPER NES &nbsp; • &nbsp; 32 MEG</div></header>
+<div class="row"><h1>Mode 7<span>One Player</span></h1><a class="download" download="worlds.sfc" data-file="worlds.sfc">Download ROM</a></div>
+<div class="split"><section><div class="stage" id="stage"></div><div id="transport"></div><div class="foot"><small id="stamp"></small><a id="action" href="?watch">Watch a run ↗</a></div></section>
+<aside id="info">
+<div class="label">Vortex &nbsp; • &nbsp; Instruction booklet</div>
+<h2>Keep the sun alive.</h2>
+<div class="browse"><button aria-pressed="true">Start</button><button aria-pressed="false">Field guide</button><button aria-pressed="false">Echo</button></div><section class="leaf">
+<p>The Harvester stole the sun. One spark escaped. Press <b>Start</b> (<kbd>Enter</kbd>) for Sun Run or <b>Y</b> (<kbd>S</kbd>) for the opening.</p>
+<div class="book">
+<img data-sprite="2" alt="White ring"><p><b>Catch it twice.</b> Hold <b>A</b> (<kbd>Z</kbd> on a keyboard) and steer the ring into the sun with the <b>D-pad</b> or <kbd>Arrows</kbd>. Keep holding as it swings back.</p>
+<img data-sprite="140" alt="Empty beacon"><p><b>Carry it to gold.</b> Once the wings open, steer through the hollow beacons. Keep holding <b>A</b> (<kbd>Z</kbd>).</p>
+<img data-sprite="238" alt="Spent beacon"><p><b>Move on.</b> The beacon flashes, the ground lights up and a blue diamond stays behind. That one’s done.</p>
+</div>
+<p class="note">You have <b>7 seconds</b> in First Light. Each hit buys time. Watch the number beside the sun. When the road folds into a planet, clear its targets to keep going.</p>
+<details id="lesson" hidden><summary>Watch First Light in 10 seconds</summary></details>
+<table aria-label="SNES controls and keyboard equivalents">
+<thead><tr><th>SNES</th><th>Keyboard</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>D-pad</td><td><kbd>Arrows</kbd></td><td>Steer and aim</td></tr>
+<tr><td>A</td><td><kbd>Z</kbd></td><td>Launch, hold to pull, release to fire</td></tr>
+<tr><td>B</td><td><kbd>X</kbd></td><td>Flip from Chapter 3</td></tr>
+<tr><td>L / R</td><td><kbd>Q</kbd> <kbd>E</kbd></td><td>Turn your half or bend a road</td></tr>
+<tr><td>Y</td><td><kbd>S</kbd></td><td>Echo on a planet or retry after a clear</td></tr>
+<tr><td>X</td><td><kbd>A</kbd></td><td>Toggle music</td></tr>
+<tr><td>Start</td><td><kbd>Enter</kbd></td><td>Confirm, pause or resume</td></tr>
+<tr><td>Select</td><td><kbd>V</kbd></td><td>Help at the title or return to title</td></tr>
+</tbody></table>
+<p class="note">After a clear, press <b>Y</b> (<kbd>S</kbd>) to retry or <b>Start</b> (<kbd>Enter</kbd>) to advance. For untimed <b>Free Dive</b>, press ↓ then Start at the title.</p>
+<details><summary>Five worlds, five tricks</summary>
+<p><b>Temple</b> · From stage three, each hit pushes the walls apart. Release just before they close to escape.</p>
+<p><b>Ocean</b> · Watch the moving sun below your score. Release a charged shot inside the blue strip for double points.</p>
+<p><b>Citadel</b> · Steer the reflection onto distant marks. Use Y (<kbd>S</kbd>) for the white star.</p>
+<p><b>Engine</b> · Connect gates to accelerate. Chain hits while the boost lasts.</p>
+<p><b>Origin</b> · The Harvester’s red crosshair anticipates your steering. Reverse direction or release as it strikes.</p></details>
+<details><summary>Ranks and arcade modes</summary>
+<p>In Stage Select, ↑ ↓ change worlds and ← → change stages. Press B (<kbd>X</kbd>) on a cleared stage for Expert. A gold diamond means a clean clear. Expert rewards chains of four and eight with extra time. At ×8 you also recover a heart. Beat three times the B target without taking damage for S.</p>
+<p>Chain hits for up to ×16. Damage breaks the chain. Choose Arcade for Boss Rush or Survival. Defeat six bosses on a shared reserve or play a stream of changing planets until the light runs out. Sun Rush starts with two suns and adds a third at eight catches.</p></details>
+<details><summary>Settings, shots and saves</summary>
+<p>At a blue seal or a giant eye, let go of the D-pad. Release A when the cyan guide appears to fire along it. Hold A again to recall. To bank a shot, hold a direction as you release.</p>
+<p>Avoid red. Release near a pulse or a pursuing hound to send it away. Touch a cyan crystal to heal, or shoot it to find a shortcut. Touch two violet rings to connect a loop.</p>
+<p>Press Select (<kbd>V</kbd>) at the title to see the controls. Press ↓ there to switch to Relaxed for an untimed, unranked journey with a protected last heart. The cartridge saves at room entrances and planet checkpoints. Use Continue after a reset. Replaying a standard stage moves your checkpoint and keeps your crystals. In a browser, keep the same file and browser profile. Clearing site data may erase your progress.</p></details>
+</section>
+<section class="leaf" hidden>
+<p>Turn the half under your ring with <b>L</b> or <b>R</b> (<kbd>Q</kbd> or <kbd>E</kbd>). Bring targets to you. White arrows point to the nearest target. Cyan dots show where your shot will go.</p>
+<div class="book">
+<img data-sprite="140" alt="Gold beacon"><p><b>Beacon</b> &nbsp; Carry the sun into the gold frame. On a fork, your first contact picks the path above or below.</p>
+<img data-sprite="168" alt="Blue seal"><p><b>Seal</b> &nbsp; Release the D-pad, then A. A shot can bounce into the next target.</p>
+<img data-sprite="194" alt="Crush"><p><b>Core</b> &nbsp; Hold A until the world tightens around it.</p>
+<img data-sprite="196" alt="Flower"><p><b>Flower</b> &nbsp; Release A close to its centre.</p>
+<img data-sprite="198" alt="Moon"><p><b>Moon and sun</b> &nbsp; Carry the sun through the active gold rim.</p>
+<img data-sprite="234" alt="Shuttered beacon"><p><b>Shutter</b> &nbsp; Flip the world with B to expose the other face.</p>
+<img data-sprite="174" alt="Portal"><p><b>Gates</b> &nbsp; Enter one to emerge at its partner.</p>
+<img data-sprite="202" alt="Shield"><p><b>Shield</b> &nbsp; Release A near incoming red fire to return it.</p>
+<img data-sprite="204" alt="Heart"><p><b>Heart</b> &nbsp; Clear its defences, then shoot it.</p>
+</div></section>
+<section class="leaf" hidden>
+<p>On a divided world, <b>Y</b> sends a second sun along the mirrored path of your last two seconds. Below the seam, the ground turns back with it.</p>
+<div class="book">
+<img data-sprite="206" alt="Echo mark"><p>When you see this mark, carry your sun toward the <b>white star</b> across the seam.</p>
+<img data-sprite="206" alt="Echo sun"><p>Press <b>Y</b> (<kbd>S</kbd>) on the star. Your echo appears on the opposite side and can light the mark while you steer elsewhere.</p>
+<img data-sprite="172" alt="Secret crystal"><p>On the road, a crystal heals you. Shoot it early for a shortcut.</p>
+</div>
+<p class="note">Try a sweeping curve before you press Y. The echo can hit several targets while the real sun heads the other way.</p>
+</section>
+</aside></div>
+<footer><span>Original cartridge &nbsp; / &nbsp; <span id="hash"></span></span><div><a data-file="SHA256SUMS" download="SHA256SUMS.txt">ROM hash</a><a data-file="LICENSE" download="EmulatorJS.txt">EmulatorJS</a><a data-file="SNES9X-LICENSE.txt" download="Snes9x.txt">Snes9x</a><a data-file="SOURCES.txt" download="Sources.txt">Sources</a></div></footer>
+</main>
+<script>
+'use strict';
+const s={"sha": "13f038cf53ac19e751c8a3099faa9847b9e5362d5f0a6135e9ca85b99a4c5c34", "fps": 60.098811862348406, "chapters": [["First light", 0, 95, 1020], ["The Architect", 1020, 10651, 765], ["Leviathan", 1785, 25130, 790], ["Beneath the skin", 2575, 26473, 650], ["Reverse time", 3225, 30496, 645], ["Inside the circuit", 3870, 48734, 680], ["Ouroboros", 4550, 57623, 805], ["The Weaver", 5355, 70429, 776], ["A sky rebuilt", 6131, 79586, 1362]], "tracks": [{"name": "Slipstream", "file": "Slipstream.m4a", "seconds": 94.54428838951311, "peak": 23737, "sha256": "725b4172d1efce6390438a3b86b783fb569f054e70fa25438bca184416f95105"}, {"name": "Undertow", "file": "Undertow.m4a", "seconds": 104.8939138576779, "peak": 23982, "sha256": "ee3e357868f663bccbd094ed8fe0f362ea4a0e947d2ff9afe7e328656c84d7b0"}, {"name": "Afterimage", "file": "Afterimage.m4a", "seconds": 96.92372034956304, "peak": 24424, "sha256": "231160425cf27540de7dce7a5816179ab8996192a57a86ab27822df041b10b2f"}, {"name": "Rotor", "file": "Rotor.m4a", "seconds": 87.50586766541822, "peak": 22155, "sha256": "8b2118541d5d045d86462d5a5db189c0b27907b3a8dbb1f9b8bccc81d593949a"}, {"name": "First Light", "file": "First-Light.m4a", "seconds": 91.1499063670412, "peak": 24654, "sha256": "532dcc6dee694730ad2cf244e3173bab018e1c67d339c7af991b41fbc6a3f1ae"}, {"name": "Red Giant", "file": "Red-Giant.m4a", "seconds": 84.12812109862672, "peak": 25117, "sha256": "334d70c1cd11ad94b1535e0ac88ce3d2683231aa0e942608824c20575f2688e6"}, {"name": "Homecoming", "file": "Homecoming.m4a", "seconds": 112.5979088639201, "peak": 23975, "sha256": "e28be680fb1474d4a887d461ad4e7fa07837c6e974f6fa635a28245b136b4710"}, {"name": "Night Flight", "file": "Night-Flight.m4a", "seconds": 99.43623595505618, "peak": 23009, "sha256": "171d78156e95ef7527468b2d66d95f2ef878a071792f0468a20e32b2cde8a056"}]},assets={"LICENSE": "data/LICENSE", "SNES9X-LICENSE.txt": "data/SNES9X-LICENSE.txt", "SOURCES.txt": "data/SOURCES.txt", "extract7z.js": "data/extract7z.js", "extractzip.js": "data/extractzip.js", "snes9x.json": "data/snes9x.json", "snes9x-legacy-wasm.data": "data/snes9x-legacy-wasm.data", "snes9x-wasm.data": "data/snes9x-wasm.data", "emulator.min.css": "data/emulator.min.css", "emulator.min.js": "data/emulator.min.js", "loader.js": "data/loader.js", "worlds.sfc": "data/worlds.sfc", "sprite2.png": "data/sprite2.png", "sprite140.png": "data/sprite140.png", "sprite234.png": "data/sprite234.png", "sprite238.png": "data/sprite238.png", "sprite168.png": "data/sprite168.png", "sprite194.png": "data/sprite194.png", "sprite196.png": "data/sprite196.png", "sprite198.png": "data/sprite198.png", "sprite200.png": "data/sprite200.png", "sprite174.png": "data/sprite174.png", "sprite202.png": "data/sprite202.png", "sprite204.png": "data/sprite204.png", "sprite206.png": "data/sprite206.png", "sprite172.png": "data/sprite172.png", "sprite134.png": "data/sprite134.png", "SHA256SUMS": "data/SHA256SUMS", "First-Light.mp4": "data/First-Light.mp4", "Worlds.mp4": "data/Worlds.mp4", "Slipstream.m4a": "data/Slipstream.m4a", "Undertow.m4a": "data/Undertow.m4a", "Afterimage.m4a": "data/Afterimage.m4a", "Rotor.m4a": "data/Rotor.m4a", "First-Light.m4a": "data/First-Light.m4a", "Red-Giant.m4a": "data/Red-Giant.m4a", "Homecoming.m4a": "data/Homecoming.m4a", "Night-Flight.m4a": "data/Night-Flight.m4a", "0.png": "data/0.png", "1.png": "data/1.png", "2.png": "data/2.png", "3.png": "data/3.png", "4.png": "data/4.png", "5.png": "data/5.png", "6.png": "data/6.png", "7.png": "data/7.png", "8.png": "data/8.png"}, urls={};
+function local(n,once=false){
+ if(typeof assets[n]==='string')return new URL(assets[n],document.baseURI).href;
+ if(once||!urls[n]){
+  const [m,b]=assets[n],bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(b):Uint8Array.from(atob(b),x=>x.charCodeAt(0));
+  urls[n]=URL.createObjectURL(new Blob([bytes],{type:m}));
+ }
+ const u=urls[n];if(once)delete urls[n];return u;
+}
+const el=id=>document.getElementById(id);
+const mode=location.search==='?music'?2:location.search==='?watch'?1:0;
+document.querySelectorAll('nav a')[mode].setAttribute('aria-current','page');
+el('hash').textContent=s.sha.slice(0,12);
+for(const a of document.querySelectorAll('[data-file]'))a.href=local(a.dataset.file);
+const clock=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+if(!mode){
+ const leaves=[...document.querySelectorAll('.leaf')];
+ const tabs=[...document.querySelectorAll('.browse button')];
+ const lesson=el('lesson');
+ if(assets['First-Light.mp4']){
+   lesson.hidden=false;
+   lesson.addEventListener('toggle',()=>{
+     let v=lesson.querySelector('video');
+     if(!lesson.open){v?.pause();return}
+     if(!v){
+       v=document.createElement('video');
+       v.playsInline=true;v.muted=true;v.controls=true;
+       v.src=local('First-Light.mp4');
+       v.setAttribute('aria-label','First Light recorded on Snes9x');
+       lesson.append(v);
+     }
+     v.currentTime=0;v.play().catch(()=>{});
+   });
+ }
+ const refocus=()=>window.EJS_emulator?.elements?.parent?.focus({preventScroll:true});
+ document.querySelectorAll('.leaf details').forEach(d=>d.addEventListener('toggle',refocus));
+ tabs.forEach((btn,i)=>btn.onclick=()=>{
+   if(i)lesson.open=false;
+   leaves.forEach((p,j)=>{p.hidden=i!==j;tabs[j].setAttribute('aria-pressed',i===j)});
+   refocus();
+ });
+ document.querySelectorAll('[data-sprite]').forEach(img=>img.src=local('sprite'+img.dataset.sprite+'.png'));
+ el('stage').innerHTML='<div id="game"></div>';el('stamp').textContent='Live  /  Snes9x  /  256 × 224';
+ window.EJS_paths=Object.fromEntries(Object.keys(assets).filter(n=>/\.(js|css|data|json)$/.test(n)).map(n=>[n,local(n)]));
+ Object.assign(window,{EJS_player:'#game',EJS_core:'snes',EJS_gameName:'Vortex World Dives',EJS_gameUrl:local('worlds.sfc',true),EJS_pathtodata:'data/',EJS_disableAutoLang:false,EJS_threads:false,EJS_CacheLimit:0,EJS_Buttons:{volumeSlider:false,mute:false,saveState:false,loadState:false,cacheManager:false,cheat:false,netplay:false,exitEmulation:false},EJS_color:'#35475a',EJS_backgroundColor:'#000000',EJS_startOnLoaded:true,EJS_defaultOptions:{shader:'disabled'}});
+ // Flush battery RAM while the file is open, including before switching tabs.
+ const key='vortex-sram-'+s.sha;
+ window.restoreBattery=fs=>{
+   try{
+     // Try the newest compatible battery first. Preserve every older copy.
+     const beacons='vortex-sram-a47a1d7a4758aa29bb4b0ecb468be8431eec831d664ce16d9c3da96204d5c12a';
+     const daybreak='vortex-sram-da6295701392de23c55310229fa5a755d9c6f454a2cbeffae7ff1776d03f0995';
+     const previous='vortex-sram-f13b3a6ef0de238e3060258d6909e8a9458544be61d5e8758215294ba33ae4a3';
+     const data=localStorage.getItem(key)??localStorage.getItem(beacons)??localStorage.getItem(daybreak)??localStorage.getItem(previous);
+     if(!data)return;
+     const bytes=Uint8Array.from(atob(data),x=>x.charCodeAt(0));
+     if(bytes.length!==8192)return;
+     fs.mkdirTree('/data/saves/Snes9x');
+     fs.writeFile('/data/saves/Snes9x/Vortex World Dives.srm',bytes);
+   }catch(e){console.warn('Battery storage unavailable',e)}
+ };
+ const flush=()=>{
+   const e=window.EJS_emulator;
+   if(!e?.started)return;
+   e.gameManager.saveSaveFiles();
+   const bytes=e.gameManager.getSaveFile(false);
+   if(bytes?.length===8192){
+     try{localStorage.setItem(key,btoa(String.fromCharCode(...bytes)))}catch(e){console.warn('Battery storage unavailable',e)}
+   }
+ };
+ setInterval(flush,5000);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+ window.addEventListener('pagehide',flush);
+ const script=document.createElement('script');script.src=local('loader.js');document.body.appendChild(script);
+}else{
+ document.querySelector('.split').classList.add('media');
+ el('action').textContent='Play the ROM ↗';el('action').href='?play';
+ const music=mode===2;
+ el('stamp').textContent=music?'Snes9x recording  /  Music room':'Cartridge footage  /  Selected passages';
+ el('info').innerHTML='<div class="label">'+(music?'SPC700  /  Eight voices':'SNES  /  Recorded run')+'</div><h2>'+(music?'Music room':'Through the five worlds')+'</h2><p>'+(music?'Eight original pieces recorded from the cartridge.':'Jump between passages from one continuous controller run.')+'</p><div class="list" id="list"></div>';
+ const m=document.createElement(music?'audio':'video');let active=-1;
+ function choose(i,start=true){
+  if(music){
+   m.src=local(s.tracks[i].file);
+   el('art').src=local([0,2,4,5,7,1,6,3][i]+'.png');
+   el('name').innerText=s.tracks[i].name;
+   el('name').href=m.src;el('name').download=s.tracks[i].file;
+  }else m.currentTime=s.chapters[i][1]/s.fps;
+  if(start)m.play().catch(()=>{});mark(i);
+ }
+ function mark(i){if(i===active)return;active=i;[...el('list').children].forEach((b,j)=>b.classList.toggle('active',i===j))}
+ (music?s.tracks:s.chapters).forEach((r,i)=>{
+  const b=document.createElement('button');b.className='track';b.innerHTML='<small>0'+(i+1)+'</small>'+(music?r.name:r[0])+'<small>'+clock(music?r.seconds:r[1]/s.fps)+'</small>';
+  b.onclick=()=>choose(i);el('list').append(b);
+ });
+ if(music){
+  el('stage').innerHTML='<img id="art" alt="Cartridge gameplay still">';
+  m.controls=true;el('transport').append(m);el('stamp').innerHTML='Save recording · <a id="name"></a>';
+  m.onended=()=>choose((active+1)%s.tracks.length);choose(0,false);
+ }else{
+  m.playsInline=true;m.muted=true;m.src=local('Worlds.mp4');el('stage').append(m);
+  const bar=el('transport');bar.className='transport';
+  bar.innerHTML='<button id="toggle">Play</button><input aria-label="Replay position" type="range" id="pos" step="0.01" value="0"><time></time><button id="sound">Unmute</button>';
+  m.onloadedmetadata=()=>el('pos').max=m.duration;
+  el('pos').oninput=()=>m.currentTime=Number(el('pos').value);
+  m.ontimeupdate=()=>{el('pos').value=m.currentTime;document.querySelector('time').textContent=clock(m.currentTime)+' / '+clock(m.duration||0);mark(s.chapters.findLastIndex(c=>c[1]<=m.currentTime*s.fps+1))};
+  el('toggle').onclick=m.onclick=()=>m.paused?m.play():m.pause();
+  m.onplay=m.onpause=()=>el('toggle').innerText=m.paused?'Play':'Pause';
+  el('sound').onclick=()=>{m.muted=!m.muted;el('sound').innerText=m.muted?'Unmute':'Mute';m.play()};
+  m.play().catch(()=>{});
+ }
+}
+</script></body></html>

@@ -1,0 +1,4 @@
+EmulatorJS 4.2.3 GPLv3 https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3
+Local version check redirected to bundled version.json. Sources in data/src, concatenated under emulator.min.js.
+Snes9x noncommercial package @emulatorjs/core-snes9x 4.2.3 https://github.com/EmulatorJS/snes9x
+Offline player embeds version.json as a data URL and registers a saveDatabaseLoaded listener in loader.js. Emulator cores and cartridge bytes are unchanged.
